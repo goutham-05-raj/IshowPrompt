@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id         String      @id @default(uuid())
+  email      String      @unique
+  createdAt  DateTime    @default(now())
+  blueprints Blueprint[]
+}
+
+model Blueprint {
+  id             String         @id @default(uuid())
+  userId         String?
+  user           User?          @relation(fields: [userId], references: [id])
+  rawIdea        String
+  generatedJson  String         // Stored as JSON string
+  title          String
+  createdAt      DateTime       @default(now())
+  tags           BlueprintTag[]
+}
+
+model BlueprintTag {
+  id          String    @id @default(uuid())
+  blueprintId String
+  blueprint   Blueprint @relation(fields: [blueprintId], references: [id], onDelete: Cascade)
+  tag         String
+}
