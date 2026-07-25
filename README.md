@@ -13,6 +13,9 @@
   <p align="center">
     <strong>Turn a single sentence into an exhaustive, production-grade AI Master Prompt.</strong>
   </p>
+  <p align="center">
+    <a href="https://ishowprompt.duckdns.org"><b>Live Demo: ishowprompt.duckdns.org</b></a>
+  </p>
 </div>
 
 <hr />
