@@ -116,6 +116,35 @@ export const S = {
 };
 
 /* ─── Architecture Flow ──────────────────────────────────────────────────── */
+function ArchNode({ n }: { n: { label: string; icon: string; color: string } }) {
+  const [hovered, setHovered] = useState(false);
+  return (
+    <div 
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4rem', cursor: 'default' }}
+    >
+      <div style={{
+        width: '64px', height: '64px', borderRadius: '16px',
+        background: hovered ? `${n.color}35` : `${n.color}18`, 
+        border: `2px solid ${hovered ? n.color : `${n.color}40`}`,
+        boxShadow: hovered ? `0 0 20px ${n.color}50` : 'none',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontSize: '1.5rem', flexShrink: 0,
+        transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+        transform: hovered ? 'translateY(-3px) scale(1.05)' : 'none'
+      }}>{n.icon}</div>
+      <span style={{ 
+        fontSize: '0.65rem', 
+        color: hovered ? '#f9fafb' : '#6b7280', 
+        fontWeight: hovered ? 600 : 400,
+        textAlign: 'center', maxWidth: '72px', lineHeight: 1.3,
+        transition: 'all 0.3s'
+      }}>{n.label}</span>
+    </div>
+  );
+}
+
 export function ArchFlow() {
   const nodes = [
     { label: 'User Idea', icon: '💡', color: '#6366f1' },
@@ -130,15 +159,7 @@ export function ArchFlow() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: '0' }}>
         {nodes.map((n, i) => (
           <React.Fragment key={i}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4rem' }}>
-              <div style={{
-                width: '64px', height: '64px', borderRadius: '16px',
-                background: `${n.color}18`, border: `2px solid ${n.color}40`,
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '1.5rem', flexShrink: 0,
-              }}>{n.icon}</div>
-              <span style={{ fontSize: '0.65rem', color: '#6b7280', textAlign: 'center', maxWidth: '72px', lineHeight: 1.3 }}>{n.label}</span>
-            </div>
+            <ArchNode n={n} />
             {i < nodes.length - 1 && (
               <div style={{ color: '#374151', fontSize: '1.2rem', margin: '0 0.25rem', paddingBottom: '1.2rem' }}>→</div>
             )}
