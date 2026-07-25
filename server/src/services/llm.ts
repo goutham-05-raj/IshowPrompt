@@ -127,6 +127,10 @@ async function callGroq(systemMsg: string, userMsg: string, maxTokens = 8000, is
   
   // Try the primary powerful model first. If it's a fallback attempt, use the smaller instant model.
   const model = isFallback ? 'llama-3.1-8b-instant' : (process.env.GROQ_MODEL || 'llama-3.3-70b-versatile');
+  
+  // The 8b model on the free tier has a hard 6,000 Tokens Per Minute limit. 
+  // We must lower maxTokens during fallback to prevent a 413 error!
+  const finalMaxTokens = isFallback ? 4000 : maxTokens;
 
   const response = await (globalThis as any).fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
@@ -141,13 +145,13 @@ async function callGroq(systemMsg: string, userMsg: string, maxTokens = 8000, is
         { role: 'user', content: userMsg }
       ],
       temperature: 0.3,
-      max_tokens: maxTokens
+      max_tokens: finalMaxTokens
     })
   });
 
   if (!response.ok) {
-    // If rate limited (429) and we haven't tried the fallback yet, try the fallback!
-    if (response.status === 429 && !isFallback) {
+    // If rate limited (429 or 413) and we haven't tried the fallback yet, try the fallback!
+    if ((response.status === 429 || response.status === 413) && !isFallback) {
       console.log(`[Rate Limit Hit] Primary model ${model} ran out of tokens. Automatically switching to fallback model (llama-3.1-8b-instant)...`);
       return callGroq(systemMsg, userMsg, maxTokens, true);
     }
