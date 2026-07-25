@@ -265,13 +265,13 @@ export function SectionCard({ s, idx }: { s: Section; idx: number }) {
           <div style={{ paddingTop: '1rem' }}>
             {s.content.split('\n').map((line, i) => {
               if (!line.trim()) return <div key={i} style={{ height: '0.5rem' }} />;
-              if (line.startsWith('#### ')) return <h4 key={i} style={{ color: s.color, fontSize: '0.95rem', fontWeight: 700, margin: '0.75rem 0 0.35rem' }}>{line.slice(5)}</h4>;
-              if (line.startsWith('### ')) return <h3 key={i} style={{ color: '#e5e7eb', fontSize: '1.05rem', fontWeight: 700, margin: '1rem 0 0.4rem' }}>{line.slice(4)}</h3>;
-              if (line.startsWith('## '))  return <h2 key={i} style={{ color: '#f9fafb', fontSize: '1.15rem', fontWeight: 700, margin: '1rem 0 0.4rem' }}>{line.slice(3)}</h2>;
-              if (line.startsWith('- ') || line.startsWith('* ')) return <div key={i} style={{ display: 'flex', gap: '0.5rem', margin: '0.25rem 0' }}><span style={{ color: s.color, flexShrink: 0 }}>•</span><span style={{ fontSize: '0.95rem', color: '#d1d5db', lineHeight: 1.6 }}>{line.slice(2)}</span></div>;
-              if (/^\d+\.\s/.test(line)) return <div key={i} style={{ display: 'flex', gap: '0.5rem', margin: '0.25rem 0' }}><span style={{ color: s.color, flexShrink: 0, minWidth: '1rem' }}>{line.match(/^\d+/)?.[0]}.</span><span style={{ fontSize: '0.95rem', color: '#d1d5db', lineHeight: 1.6 }}>{line.replace(/^\d+\.\s/, '')}</span></div>;
-              if (line.startsWith('**') && line.endsWith('**')) return <p key={i} style={{ fontWeight: 700, color: '#f9fafb', margin: '0.5rem 0 0.25rem', fontSize: '0.95rem' }}>{line.slice(2, -2)}</p>;
-              return <p key={i} style={{ fontSize: '0.95rem', color: '#9ca3af', lineHeight: 1.7, margin: '0.2rem 0' }}>{line}</p>;
+              if (line.startsWith('#### ')) return <h4 key={i} style={{ color: s.color, fontSize: '1.1rem', fontWeight: 700, margin: '1rem 0 0.5rem' }}>{line.slice(5)}</h4>;
+              if (line.startsWith('### ')) return <h3 key={i} style={{ color: '#e5e7eb', fontSize: '1.25rem', fontWeight: 700, margin: '1.2rem 0 0.5rem' }}>{line.slice(4)}</h3>;
+              if (line.startsWith('## '))  return <h2 key={i} style={{ color: '#f9fafb', fontSize: '1.4rem', fontWeight: 700, margin: '1.2rem 0 0.5rem' }}>{line.slice(3)}</h2>;
+              if (line.startsWith('- ') || line.startsWith('* ')) return <div key={i} style={{ display: 'flex', gap: '0.6rem', margin: '0.35rem 0' }}><span style={{ color: s.color, flexShrink: 0, fontSize: '1.1rem' }}>•</span><span style={{ fontSize: '1.1rem', color: '#d1d5db', lineHeight: 1.6 }}>{line.slice(2)}</span></div>;
+              if (/^\d+\.\s/.test(line)) return <div key={i} style={{ display: 'flex', gap: '0.6rem', margin: '0.35rem 0' }}><span style={{ color: s.color, flexShrink: 0, minWidth: '1rem', fontSize: '1.1rem' }}>{line.match(/^\d+/)?.[0]}.</span><span style={{ fontSize: '1.1rem', color: '#d1d5db', lineHeight: 1.6 }}>{line.replace(/^\d+\.\s/, '')}</span></div>;
+              if (line.startsWith('**') && line.endsWith('**')) return <p key={i} style={{ fontWeight: 700, color: '#f9fafb', margin: '0.75rem 0 0.35rem', fontSize: '1.1rem' }}>{line.slice(2, -2)}</p>;
+              return <p key={i} style={{ fontSize: '1.1rem', color: '#9ca3af', lineHeight: 1.7, margin: '0.35rem 0' }}>{line}</p>;
             })}
           </div>
         </div>
