@@ -122,24 +122,25 @@ function ArchNode({ n }: { n: { label: string; icon: string; color: string } }) 
     <div 
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4rem', cursor: 'default' }}
+      style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4rem', cursor: 'pointer' }}
     >
       <div style={{
         width: '64px', height: '64px', borderRadius: '16px',
-        background: hovered ? `${n.color}35` : `${n.color}18`, 
+        background: hovered ? `${n.color}50` : `${n.color}18`, 
         border: `2px solid ${hovered ? n.color : `${n.color}40`}`,
-        boxShadow: hovered ? `0 0 20px ${n.color}50` : 'none',
+        boxShadow: hovered ? `0 0 35px ${n.color}90, inset 0 0 10px ${n.color}40` : 'none',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontSize: '1.5rem', flexShrink: 0,
-        transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-        transform: hovered ? 'translateY(-3px) scale(1.05)' : 'none'
+        transition: 'all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+        transform: hovered ? 'translateY(-6px) scale(1.15)' : 'none'
       }}>{n.icon}</div>
       <span style={{ 
         fontSize: '0.65rem', 
-        color: hovered ? '#f9fafb' : '#6b7280', 
-        fontWeight: hovered ? 600 : 400,
+        color: hovered ? '#ffffff' : '#6b7280', 
+        fontWeight: hovered ? 800 : 400,
+        textShadow: hovered ? `0 0 10px ${n.color}80` : 'none',
         textAlign: 'center', maxWidth: '72px', lineHeight: 1.3,
-        transition: 'all 0.3s'
+        transition: 'all 0.2s'
       }}>{n.label}</span>
     </div>
   );
