@@ -124,7 +124,7 @@ it silently. Do not compress sections to save space — completeness beats brevi
 // ─────────────────────────────────────────────────────────────────────────────
 async function callGroq(systemMsg: string, userMsg: string, maxTokens = 8000): Promise<string> {
   const groqKey = process.env.GROQ_API_KEY || '';
-  const model = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+  const model = process.env.GROQ_MODEL || 'llama-3.1-8b-instant';
 
   const response = await (globalThis as any).fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
