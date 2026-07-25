@@ -55,7 +55,7 @@ router.get('/', async (req, res) => {
     const blueprints = await prisma.blueprint.findMany({
       orderBy: { createdAt: 'desc' }
     });
-    res.json(blueprints.map(bp => ({...bp, generatedJson: JSON.parse(bp.generatedJson)})));
+    res.json(blueprints.map((bp: any) => ({...bp, generatedJson: JSON.parse(bp.generatedJson)})));
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch blueprints' });
   }

@@ -4,6 +4,7 @@ import { S } from './components/Shared';
 import { useAuthStore } from './store/authStore';
 
 import GeneratorPage from './pages/GeneratorPage';
+import DashboardPage from './pages/DashboardPage';
 import HistoryPage from './pages/HistoryPage';
 import LoginPage from './pages/LoginPage';
 
@@ -77,6 +78,7 @@ export default function App() {
 
         <Routes>
           <Route path="/" element={<GeneratorPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/login" element={<LoginPage />} />
         </Routes>
