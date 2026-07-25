@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, useNavigate, Navigate } from 'react-router-dom';
 import { S } from './components/Shared';
 import { useAuthStore } from './store/authStore';
 
@@ -7,6 +7,14 @@ import GeneratorPage from './pages/GeneratorPage';
 import DashboardPage from './pages/DashboardPage';
 import HistoryPage from './pages/HistoryPage';
 import LoginPage from './pages/LoginPage';
+
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const user = useAuthStore(s => s.user);
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  return <>{children}</>;
+}
 
 function NavBar() {
   const user = useAuthStore(s => s.user);
@@ -77,9 +85,9 @@ export default function App() {
         <NavBar />
 
         <Routes>
-          <Route path="/" element={<GeneratorPage />} />
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/history" element={<HistoryPage />} />
+          <Route path="/" element={<ProtectedRoute><GeneratorPage /></ProtectedRoute>} />
+          <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+          <Route path="/history" element={<ProtectedRoute><HistoryPage /></ProtectedRoute>} />
           <Route path="/login" element={<LoginPage />} />
         </Routes>
       </div>
