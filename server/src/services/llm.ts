@@ -122,9 +122,11 @@ it silently. Do not compress sections to save space — completeness beats brevi
 // ─────────────────────────────────────────────────────────────────────────────
 // Groq fetch helper
 // ─────────────────────────────────────────────────────────────────────────────
-async function callGroq(systemMsg: string, userMsg: string, maxTokens = 8000): Promise<string> {
+async function callGroq(systemMsg: string, userMsg: string, maxTokens = 8000, isFallback = false): Promise<string> {
   const groqKey = process.env.GROQ_API_KEY || '';
-  const model = process.env.GROQ_MODEL || 'llama-3.1-8b-instant';
+  
+  // Try the primary powerful model first. If it's a fallback attempt, use the smaller instant model.
+  const model = isFallback ? 'llama-3.1-8b-instant' : (process.env.GROQ_MODEL || 'llama-3.3-70b-versatile');
 
   const response = await (globalThis as any).fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
@@ -144,6 +146,12 @@ async function callGroq(systemMsg: string, userMsg: string, maxTokens = 8000): P
   });
 
   if (!response.ok) {
+    // If rate limited (429) and we haven't tried the fallback yet, try the fallback!
+    if (response.status === 429 && !isFallback) {
+      console.log(`[Rate Limit Hit] Primary model ${model} ran out of tokens. Automatically switching to fallback model (llama-3.1-8b-instant)...`);
+      return callGroq(systemMsg, userMsg, maxTokens, true);
+    }
+    
     const err = await response.text();
     throw new Error(`Groq API error: ${response.status} ${err}`);
   }
